@@ -1,8 +1,8 @@
-# ROpenCVLite 5.0.0
+# ROpenCVLite 5.10.0
 
 ## New features
 
-* Updates package to target OpenCV 5.0.0.
+* Updates package to target OpenCV 5.1.0.
 * **Breaking**: the default `modules` argument of `installOpenCV()` is updated for
   OpenCV 5's restructured module layout: `calib3d` is replaced by `calib`, `stereo`,
   and `geometry`; `features2d` is replaced by `features`; `xobjdetect` is added
@@ -12,13 +12,10 @@
   is provided for the old module names.
 * The OpenCV build now requires a C++17-compatible toolchain (GCC 8+/Clang 9+/MSVC
   2017+), matching OpenCV 5's minimum requirement.
-* On Windows, `installOpenCV()` now skips building `3rdparty/mlas` (`dnn`'s optional,
-  vendored SGEMM accelerator from ONNX Runtime) via a one-line source patch, after it
-  proved to be a repeated source of MinGW-only build failures (missing
-  `posix_memalign`, `_xgetbv` inlining, an ELF-only `-Wa,--noexecstack` assembler
-  flag). `mlas` is purely an optimization — `dnn`'s own CMakeLists.txt already
-  handles it being unavailable, falling back to its portable built-in SGEMM with no
-  loss of functionality, just reduced performance for some ops on Windows.
+* On Windows, the OpenCV build does not include `3rdparty/mlas`, the optional
+  SGEMM accelerator of the `dnn` module. OpenCV 5.1.0 skips it on MinGW builds.
+  The `dnn` module uses its portable built-in SGEMM instead. Some `dnn`
+  operations may run slower on Windows.
 * `installOpenCV()` now explicitly pins `CMAKE_ASM_COMPILER` to the same MinGW
   toolchain used for `CMAKE_C_COMPILER`/`CMAKE_CXX_COMPILER` on Windows, instead of
   letting CMake auto-detect an assembler that may be ABI-incompatible.

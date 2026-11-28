@@ -1,4 +1,4 @@
-.opencv_version <- "5.0.0"
+.opencv_version <- "5.1.0"
 
 #' @title Default Install Location of OpenCV
 #'
@@ -341,19 +341,6 @@ installOpenCV <- function(install_path = defaultOpenCVPath(), batch = FALSE,
         utils::download.file(config$contrib, contrib_archive)
       utils::untar(core_archive, exdir = config$tmp_dir)
       utils::untar(contrib_archive, exdir = config$tmp_dir)
-
-      # 3rdparty/mlas (dnn's optional SGEMM accelerator, vendored from ONNX Runtime)
-      # is a source of repeated MinGW-only build failures (missing posix_memalign,
-      # xgetbv inlining, an unconditional -Wa,--noexecstack ASM flag that assumes
-      # ELF). mlas is purely an optimization: dnn's own CMakeLists.txt already
-      # handles HAVE_MLAS=0 gracefully, falling back to its portable built-in SGEMM
-      # with no loss of functionality. Skipping it on Windows avoids this entire
-      # class of issues rather than patching each one as it surfaces.
-      mlas_cmake_path <- paste0(config$source_dir, "3rdparty/mlas/CMakeLists.txt")
-      tmp <- readLines(mlas_cmake_path)
-      ix <- which(tmp == "set(MLAS_SRC_DIR ${CMAKE_CURRENT_SOURCE_DIR}/lib)")
-      tmp <- c(tmp[1:(ix - 1)], "if(WIN32)", "  return()", "endif()", "", tmp[ix:length(tmp)])
-      writeLines(tmp, mlas_cmake_path)
     } else {
       core_archive <- paste0(config$cache_dir, "/opencv-", pkg_version, ".zip")
       contrib_archive <- paste0(config$cache_dir, "/opencv_contrib-", pkg_version, ".zip")

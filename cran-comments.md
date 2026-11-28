@@ -1,18 +1,15 @@
 ## Test environments
 
-* GitHub Actions "windows-latest" (R release, oldrel-1, devel)
-* GitHub Actions "macOS-latest" (R release, oldrel-1, devel)
-* GitHub Actions "ubuntu-latest" (R release, oldrel-1, devel)
-* win-builder.r-project.org (R-devel)
-* Local macOS (Apple clang 21, CMake 4.3.4): full `installOpenCV()` build against
-  real OpenCV 5.0.0 + opencv_contrib 5.0.0 sources, and `devtools::check()`
+* Local macOS (arm64, R 4.6.2, CMake 4.5.1): full `installOpenCV(batch = TRUE)`
+  build against OpenCV 5.1.0 and opencv_contrib 5.1.0, and
+  `devtools::check(document = FALSE)`.
 
 ## R CMD check results
 
 0 errors | 0 warnings | 0 notes
 
-This is a major version bump (4.130.0 -> 5.0.0) to target OpenCV 5.0.0 (previously
-OpenCV 4.13.0), so no "version jumps in minor" NOTE is expected this time.
+This is a major version increase (4.130.0 -> 5.10.0). It targets OpenCV 5.1.0.
+The previous version targeted OpenCV 4.13.0.
 
 ## Downstream dependencies
 
