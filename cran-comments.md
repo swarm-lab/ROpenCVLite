@@ -1,8 +1,9 @@
 ## Test environments
 
-* Local macOS (arm64, R 4.6.2, CMake 4.5.1): full `installOpenCV(batch = TRUE)`
-  build against OpenCV 5.1.0 and opencv_contrib 5.1.0, and
-  `devtools::check(document = FALSE)`.
+* Local macOS (arm64, R 4.6.2): `devtools::check(document = FALSE)`.
+* GitHub Actions (R-CMD-check): macOS (R release), Windows (R release),
+  Ubuntu (R devel, release, oldrel-1).
+* win-builder (R-devel, 2026-11-17 r90926 ucrt): Status OK.
 
 ## R CMD check results
 
