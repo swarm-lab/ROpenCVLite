@@ -414,7 +414,7 @@ installOpenCV <- function(install_path = defaultOpenCVPath(), batch = FALSE,
 #'
 #' @examples
 #' \dontrun{
-#' installOpenCV()
+#' removeOpenCV()
 #' }
 #'
 #' @export

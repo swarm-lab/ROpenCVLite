@@ -14,10 +14,22 @@
 that installs [`OpenCV`](https://opencv.org/) within [`R`](https://cran.r-project.org) 
 for use by other packages. This package is not a wrapper around [`OpenCV`](https://opencv.org/) 
 (it does not provide access to [`OpenCV`](https://opencv.org/) functions in R), 
-not is it a computer vision package for [`R`](https://cran.r-project.org). All 
+nor is it a computer vision package for [`R`](https://cran.r-project.org). All 
 it does is compiling and installing [`OpenCV`](https://opencv.org/) within your 
 [`R`](https://cran.r-project.org) installation so that other packages can easily 
 find it and compile against it. 
+
+---
+
+## Installation
+
+```r
+install.packages("ROpenCVLite")
+ROpenCVLite::installOpenCV()
+```
+
+`installOpenCV()` downloads, compiles and installs OpenCV. It takes several
+minutes and needs CMake and a C++17-compatible compiler.
 
 ---
 
@@ -40,7 +52,7 @@ algorithms, you pretty much have to use [`OpenCV`](https://opencv.org/) nowadays
 
 ### Why is [`ROpenCVLite`](https://github.com/swarm-lab/ROpenCVLite) necessary?
 
-There are no computer vision package available for [`R`](https://cran.r-project.org) 
+There is no computer vision package available for [`R`](https://cran.r-project.org) 
 currently. There are some very good image processing packages (see 
 [imager](https://dahtah.github.io/imager/) for instance) but none of them can 
 handle fast processing of large videos.
@@ -77,6 +89,6 @@ package developers can easily find.
 [`ROpenCVLite`](https://github.com/swarm-lab/ROpenCVLite) compiles and installs 
 the core modules of the [`OpenCV`](https://opencv.org/) library plus a selection 
 of its [contributed extra modules](https://github.com/opencv/opencv_contrib) 
-(currently: `ximgproc` and `wechat_qrcode`). It does not compile the full set of 
+(currently: `ml`, `gapi`, `xobjdetect`, `ximgproc` and `wechat_qrcode`). It does not compile the full set of 
 contributed modules, to reduce compilation time and because many are too specific 
 for most applications or do not always compile reliably.
