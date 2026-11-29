@@ -18,3 +18,5 @@ revdep
 ^codecov\.yml$
 test_install
 .claude
+^[.]?air[.]toml$
+^\.vscode$
