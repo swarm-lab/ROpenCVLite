@@ -1,6 +1,8 @@
 .onLoad <- function(lib, pkg) {
   cvPath <- tryCatch(OpenCVPath(), error = function(e) NULL)
-  if (is.null(cvPath)) return(invisible(NULL))
+  if (is.null(cvPath)) {
+    return(invisible(NULL))
+  }
 
   if (.Platform$OS.type == "windows") {
     opath <- Sys.getenv("PATH")
@@ -15,7 +17,9 @@
 
   if (Sys.info()[["sysname"]] == "Linux") {
     libPath <- file.path(cvPath, "lib")
-    Sys.setenv(LD_LIBRARY_PATH = paste0(Sys.getenv("LD_LIBRARY_PATH"), ":", libPath))
+    Sys.setenv(
+      LD_LIBRARY_PATH = paste0(Sys.getenv("LD_LIBRARY_PATH"), ":", libPath)
+    )
   }
 }
 

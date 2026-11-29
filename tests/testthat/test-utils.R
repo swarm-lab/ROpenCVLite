@@ -18,7 +18,10 @@ test_that("isCmakeInstalled() returns a logical scalar", {
 })
 
 test_that("isCmakeInstalled() emits a message when cmake is absent", {
-  skip_if(suppressMessages(isCmakeInstalled()), "cmake is installed on this system")
+  skip_if(
+    suppressMessages(isCmakeInstalled()),
+    "cmake is installed on this system"
+  )
   expect_snapshot(isCmakeInstalled())
 })
 
@@ -38,6 +41,9 @@ test_that("opencvConfig() errors when OpenCV is not installed", {
 })
 
 test_that("opencvConfig() errors on invalid output argument", {
-  skip_if(!isOpenCVInstalled(), "OpenCV not installed; cannot reach output validation")
+  skip_if(
+    !isOpenCVInstalled(),
+    "OpenCV not installed; cannot reach output validation"
+  )
   expect_snapshot(opencvConfig(output = "invalid"), error = TRUE)
 })

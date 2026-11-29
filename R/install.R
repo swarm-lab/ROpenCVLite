@@ -33,63 +33,128 @@ defaultOpenCVPath <- function() {
     config$install_path <- utils::shortPathName(install_path)
     config$pkg_path <- utils::shortPathName(find.package("ROpenCVLite"))
     config$os <- tryCatch(
-      gsub("\\s+", " ", trimws(system(
-        "powershell -NoProfile -Command \"(Get-CimInstance Win32_OperatingSystem).Caption\"",
-        intern = TRUE
-      ))),
+      gsub(
+        "\\s+",
+        " ",
+        trimws(system(
+          "powershell -NoProfile -Command \"(Get-CimInstance Win32_OperatingSystem).Caption\"",
+          intern = TRUE
+        ))
+      ),
       error = function(e) "Windows"
     )
-    config$core <- paste0("https://github.com/opencv/opencv/archive/", version, ".tar.gz")
-    config$contrib <- paste0("https://github.com/opencv/opencv_contrib/archive/", version, ".tar.gz")
+    config$core <- paste0(
+      "https://github.com/opencv/opencv/archive/",
+      version,
+      ".tar.gz"
+    )
+    config$contrib <- paste0(
+      "https://github.com/opencv/opencv_contrib/archive/",
+      version,
+      ".tar.gz"
+    )
     rtools <- .findRtools()
     config$rtools_path <- rtools$path
     config$rtools_version <- rtools$version
 
     if (config$rtools_version < "4.2") {
-      config$cmake_path <- utils::shortPathName(system("where cmake.exe", intern = TRUE))
+      config$cmake_path <- utils::shortPathName(system(
+        "where cmake.exe",
+        intern = TRUE
+      ))
 
       if (length(config$cmake_path) > 1) {
-        v <- sapply(config$cmake_path, function(cmake) gsub("cmake version ", "", system(paste0(cmake, " --version"), intern = TRUE)[1]))
+        v <- sapply(config$cmake_path, function(cmake) {
+          gsub(
+            "cmake version ",
+            "",
+            system(paste0(cmake, " --version"), intern = TRUE)[1]
+          )
+        })
         config$cmake_path <- config$cmake_path[which(v == max(v))]
       }
 
       config$gcc_path <- paste0(config$rtools_path, "\\mingw64\\bin\\gcc.exe")
       config$gpp_path <- paste0(config$rtools_path, "\\mingw64\\bin\\g++.exe")
-      config$windres_path <- paste0(config$rtools_path, "\\mingw64\\bin\\windres.exe")
+      config$windres_path <- paste0(
+        config$rtools_path,
+        "\\mingw64\\bin\\windres.exe"
+      )
       config$make_path <- paste0(config$rtools_path, "\\usr\\bin\\make.exe")
     } else {
-      config$cmake_path <- paste0(config$rtools_path, "\\x86_64-w64-mingw32.static.posix\\bin\\cmake.exe")
-      config$gcc_path <- paste0(config$rtools_path, "\\x86_64-w64-mingw32.static.posix\\bin\\gcc.exe")
-      config$gpp_path <- paste0(config$rtools_path, "\\x86_64-w64-mingw32.static.posix\\bin\\g++.exe")
-      config$windres_path <- paste0(config$rtools_path, "\\x86_64-w64-mingw32.static.posix\\bin\\windres.exe")
+      config$cmake_path <- paste0(
+        config$rtools_path,
+        "\\x86_64-w64-mingw32.static.posix\\bin\\cmake.exe"
+      )
+      config$gcc_path <- paste0(
+        config$rtools_path,
+        "\\x86_64-w64-mingw32.static.posix\\bin\\gcc.exe"
+      )
+      config$gpp_path <- paste0(
+        config$rtools_path,
+        "\\x86_64-w64-mingw32.static.posix\\bin\\g++.exe"
+      )
+      config$windres_path <- paste0(
+        config$rtools_path,
+        "\\x86_64-w64-mingw32.static.posix\\bin\\windres.exe"
+      )
       config$make_path <- paste0(config$rtools_path, "\\usr\\bin\\make.exe")
     }
 
     config$tmp_dir <- base::tempdir()
     config$source_dir <- paste0(config$tmp_dir, "\\opencv-", version, "\\")
-    config$contrib_dir <- paste0(config$tmp_dir, "\\opencv_contrib-", version, "\\modules")
+    config$contrib_dir <- paste0(
+      config$tmp_dir,
+      "\\opencv_contrib-",
+      version,
+      "\\modules"
+    )
     config$build_dir <- paste0(config$source_dir, "build")
 
     ix <- grepl("path", names(config)) | grepl("dir", names(config))
-    config[ix] <- lapply(config[ix], function(st) gsub("\\\\", "/", utils::shortPathName(st)))
-    config$cache_dir <- gsub("\\\\", "/", utils::shortPathName(tools::R_user_dir("ROpenCVLite", "cache")))
+    config[ix] <- lapply(config[ix], function(st) {
+      gsub("\\\\", "/", utils::shortPathName(st))
+    })
+    config$cache_dir <- gsub(
+      "\\\\",
+      "/",
+      utils::shortPathName(tools::R_user_dir("ROpenCVLite", "cache"))
+    )
   } else if (config$os_type == "unix") {
     config$install_path <- install_path
     config$pkg_path <- find.package("ROpenCVLite")
     config$os <- unname(Sys.info()["sysname"])
-    config$core <- paste0("https://github.com/opencv/opencv/archive/", version, ".zip")
-    config$contrib <- paste0("https://github.com/opencv/opencv_contrib/archive/", version, ".zip")
+    config$core <- paste0(
+      "https://github.com/opencv/opencv/archive/",
+      version,
+      ".zip"
+    )
+    config$contrib <- paste0(
+      "https://github.com/opencv/opencv_contrib/archive/",
+      version,
+      ".zip"
+    )
     config$cmake_path <- system("which cmake", intern = TRUE)
     config$gcc_path <- system("which gcc", intern = TRUE)
     config$gpp_path <- system("which g++", intern = TRUE)
     config$make_path <- system("which make", intern = TRUE)
     config$tmp_dir <- base::tempdir()
     config$source_dir <- paste0(config$tmp_dir, "/opencv-", version, "/")
-    config$contrib_dir <- paste0(config$tmp_dir, "/opencv_contrib-", version, "/modules")
+    config$contrib_dir <- paste0(
+      config$tmp_dir,
+      "/opencv_contrib-",
+      version,
+      "/modules"
+    )
     config$build_dir <- paste0(config$source_dir, "build")
 
     ix <- grepl("path", names(config)) | grepl("dir", names(config))
-    config[ix] <- lapply(config[ix], normalizePath, mustWork = FALSE, winslash = "/")
+    config[ix] <- lapply(
+      config[ix],
+      normalizePath,
+      mustWork = FALSE,
+      winslash = "/"
+    )
     config$cache_dir <- tools::R_user_dir("ROpenCVLite", "cache")
   } else {
     stop("Unsupported OS type.")
@@ -101,21 +166,26 @@ defaultOpenCVPath <- function() {
 
 .cmake <- function(config) {
   args <- c(
-    "-G", "Unix Makefiles",
+    "-G",
+    "Unix Makefiles",
     "-Wno-dev",
     paste0("-DCMAKE_C_COMPILER=", config$gcc_path),
     paste0("-DCMAKE_CXX_COMPILER=", config$gpp_path)
   )
 
   if (config$os_type == "windows") {
-    args <- c(args,
+    args <- c(
+      args,
       paste0("-DCMAKE_RC_COMPILER=", config$windres_path),
       paste0("-DCMAKE_ASM_COMPILER=", config$gcc_path),
       "-DOpenCV_ARCH=x64",
       "-DOpenCV_RUNTIME=mingw",
       "-DBUILD_SHARED_LIBS=ON",
-      if (config$optimize_for_host) c("-DCPU_BASELINE=DETECT", "-DCPU_DISPATCH=DETECT")
-      else "-DCPU_DISPATCH=SSE4_1,SSE4_2,FP16,AV"
+      if (config$optimize_for_host) {
+        c("-DCPU_BASELINE=DETECT", "-DCPU_DISPATCH=DETECT")
+      } else {
+        "-DCPU_DISPATCH=SSE4_1,SSE4_2,FP16,AV"
+      }
     )
   }
 
@@ -128,13 +198,15 @@ defaultOpenCVPath <- function() {
   }
 
   if (nchar(config$ccache_launcher) > 0) {
-    args <- c(args,
+    args <- c(
+      args,
       paste0("-DCMAKE_C_COMPILER_LAUNCHER=", config$ccache_launcher),
       paste0("-DCMAKE_CXX_COMPILER_LAUNCHER=", config$ccache_launcher)
     )
   }
 
-  args <- c(args,
+  args <- c(
+    args,
     paste0("-DCMAKE_MAKE_PROGRAM=", config$make_path),
     "-DCMAKE_CXX_STANDARD=17",
     "-DENABLE_PRECOMPILED_HEADERS=OFF",
@@ -153,8 +225,10 @@ defaultOpenCVPath <- function() {
     # -Wa,-mbig-obj: OpenCV 5's dnn module has template-heavy translation units
     # (e.g. nary_eltwise_layers.cpp) that exceed MinGW's default COFF object
     # section-size limit ("file too big") without the MinGW "big object" format.
-    paste0("-DCMAKE_CXX_FLAGS_RELEASE=-fstack-protector-strong",
-           if (config$os_type == "windows") " -Wa,-mbig-obj"),
+    paste0(
+      "-DCMAKE_CXX_FLAGS_RELEASE=-fstack-protector-strong",
+      if (config$os_type == "windows") " -Wa,-mbig-obj"
+    ),
     "-DINSTALL_CREATE_DISTRIB=ON",
     "-DCMAKE_BUILD_TYPE=RELEASE",
     paste0("-DCMAKE_INSTALL_PREFIX=", config$install_path),
@@ -246,14 +320,34 @@ defaultOpenCVPath <- function() {
 #' }
 #'
 #' @export
-installOpenCV <- function(install_path = defaultOpenCVPath(), batch = FALSE,
-                          use_ccache = FALSE, optimize_for_host = FALSE,
-                          modules = c("calib", "core", "dnn", "features",
-                                      "flann", "gapi", "geometry", "highgui",
-                                      "imgcodecs", "imgproc", "ml", "objdetect",
-                                      "photo", "stereo", "stitching", "video",
-                                      "videoio", "ximgproc", "wechat_qrcode",
-                                      "xobjdetect")) {
+installOpenCV <- function(
+  install_path = defaultOpenCVPath(),
+  batch = FALSE,
+  use_ccache = FALSE,
+  optimize_for_host = FALSE,
+  modules = c(
+    "calib",
+    "core",
+    "dnn",
+    "features",
+    "flann",
+    "gapi",
+    "geometry",
+    "highgui",
+    "imgcodecs",
+    "imgproc",
+    "ml",
+    "objdetect",
+    "photo",
+    "stereo",
+    "stitching",
+    "video",
+    "videoio",
+    "ximgproc",
+    "wechat_qrcode",
+    "xobjdetect"
+  )
+) {
   modules <- match.arg(modules, several.ok = TRUE)
   install <- 0
   pkg_version <- .opencv_version
@@ -284,7 +378,9 @@ installOpenCV <- function(install_path = defaultOpenCVPath(), batch = FALSE,
       message("OpenCV being installed in non-interactive mode!")
       install <- 1
     } else {
-      message("OpenCV can only be installed in interactive mode. To override this in a non-interactive context, use installOpenCV(batch = TRUE).")
+      message(
+        "OpenCV can only be installed in interactive mode. To override this in a non-interactive context, use installOpenCV(batch = TRUE)."
+      )
     }
   }
 
@@ -293,15 +389,19 @@ installOpenCV <- function(install_path = defaultOpenCVPath(), batch = FALSE,
   }
 
   if (install == 1) {
-    config <- .configure(normalizePath(install_path, mustWork = FALSE), pkg_version)
+    config <- .configure(
+      normalizePath(install_path, mustWork = FALSE),
+      pkg_version
+    )
 
     config$optimize_for_host <- optimize_for_host
     config$modules <- modules
 
     if (use_ccache) {
       ccache <- Sys.which("ccache")
-      if (nchar(ccache) == 0)
+      if (nchar(ccache) == 0) {
         warning("use_ccache = TRUE but ccache was not found on PATH; ignoring.")
+      }
       config$ccache_launcher <- ccache
     } else {
       config$ccache_launcher <- ""
@@ -325,29 +425,59 @@ installOpenCV <- function(install_path = defaultOpenCVPath(), batch = FALSE,
     dir.create(config$install_path, showWarnings = FALSE)
     dir.create(config$tmp_dir, showWarnings = FALSE)
 
-    on.exit({
-      unlink(paste0(config$tmp_dir, "/opencv-", pkg_version), recursive = TRUE, force = TRUE)
-      unlink(paste0(config$tmp_dir, "/opencv_contrib-", pkg_version), recursive = TRUE, force = TRUE)
-    }, add = TRUE)
+    on.exit(
+      {
+        unlink(
+          paste0(config$tmp_dir, "/opencv-", pkg_version),
+          recursive = TRUE,
+          force = TRUE
+        )
+        unlink(
+          paste0(config$tmp_dir, "/opencv_contrib-", pkg_version),
+          recursive = TRUE,
+          force = TRUE
+        )
+      },
+      add = TRUE
+    )
 
     dir.create(config$cache_dir, showWarnings = FALSE, recursive = TRUE)
 
     if (config$os_type == "windows") {
-      core_archive <- paste0(config$cache_dir, "/opencv-", pkg_version, ".tar.gz")
-      contrib_archive <- paste0(config$cache_dir, "/opencv_contrib-", pkg_version, ".tar.gz")
-      if (!file.exists(core_archive))
+      core_archive <- paste0(
+        config$cache_dir,
+        "/opencv-",
+        pkg_version,
+        ".tar.gz"
+      )
+      contrib_archive <- paste0(
+        config$cache_dir,
+        "/opencv_contrib-",
+        pkg_version,
+        ".tar.gz"
+      )
+      if (!file.exists(core_archive)) {
         utils::download.file(config$core, core_archive)
-      if (!file.exists(contrib_archive))
+      }
+      if (!file.exists(contrib_archive)) {
         utils::download.file(config$contrib, contrib_archive)
+      }
       utils::untar(core_archive, exdir = config$tmp_dir)
       utils::untar(contrib_archive, exdir = config$tmp_dir)
     } else {
       core_archive <- paste0(config$cache_dir, "/opencv-", pkg_version, ".zip")
-      contrib_archive <- paste0(config$cache_dir, "/opencv_contrib-", pkg_version, ".zip")
-      if (!file.exists(core_archive))
+      contrib_archive <- paste0(
+        config$cache_dir,
+        "/opencv_contrib-",
+        pkg_version,
+        ".zip"
+      )
+      if (!file.exists(core_archive)) {
         utils::download.file(config$core, core_archive)
-      if (!file.exists(contrib_archive))
+      }
+      if (!file.exists(contrib_archive)) {
         utils::download.file(config$contrib, contrib_archive)
+      }
       utils::unzip(core_archive, exdir = config$tmp_dir)
       utils::unzip(contrib_archive, exdir = config$tmp_dir)
 
@@ -373,20 +503,36 @@ installOpenCV <- function(install_path = defaultOpenCVPath(), batch = FALSE,
 
     message("Configuring OpenCV build...")
     cmake <- .cmake(config)
-    cmake_cmd <- paste(c(shQuote(cmake$command), shQuote(cmake$args)), collapse = " ")
-    if (system(cmake_cmd) != 0)
+    cmake_cmd <- paste(
+      c(shQuote(cmake$command), shQuote(cmake$args)),
+      collapse = " "
+    )
+    if (system(cmake_cmd) != 0) {
       stop("CMake configuration failed. See output above for details.")
+    }
 
     message("Compiling OpenCV (this will take several minutes)...")
     n_cores <- max(1L, parallel::detectCores(logical = FALSE), na.rm = TRUE)
-    if (system2(config$make_path, c(paste0("-j", n_cores), "-C", config$build_dir)) != 0)
+    if (
+      system2(
+        config$make_path,
+        c(paste0("-j", n_cores), "-C", config$build_dir)
+      ) !=
+        0
+    ) {
       stop("OpenCV compilation failed. See output above for details.")
+    }
 
     message("Installing OpenCV...")
-    if (system2(config$make_path, c("-C", config$build_dir, "install")) != 0)
+    if (system2(config$make_path, c("-C", config$build_dir, "install")) != 0) {
       stop("OpenCV installation failed. See output above for details.")
+    }
 
-    missing_modules <- .verify_modules(config$install_path, modules, config$os_type)
+    missing_modules <- .verify_modules(
+      config$install_path,
+      modules,
+      config$os_type
+    )
     if (length(missing_modules) > 0) {
       stop(
         "The following requested OpenCV module(s) did not produce a header after ",
@@ -397,7 +543,9 @@ installOpenCV <- function(install_path = defaultOpenCVPath(), batch = FALSE,
 
     writeLines(config$install_path, con = paste0(config$pkg_path, "/path"))
   } else {
-    message("OpenCV was not installed at this time. You can install it at any time by using the installOpenCV() function.")
+    message(
+      "OpenCV was not installed at this time. You can install it at any time by using the installOpenCV() function."
+    )
   }
 
   isOpenCVInstalled()
