@@ -20,6 +20,6 @@ Simon Garnier, <garnier@njit.edu>
 
 ``` r
 if (FALSE) { # \dontrun{
-installOpenCV()
+removeOpenCV()
 } # }
 ```

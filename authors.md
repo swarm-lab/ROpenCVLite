@@ -13,12 +13,12 @@ Source:
 [`inst/CITATION`](https://github.com/swarm-lab/ROpenCVLite/blob/master/inst/CITATION)
 
 Simon Garnier and John Muschelli (2026). ROpenCVLite - Helper package
-for installing OpenCV with R. R package version 4.130.0.
+for installing OpenCV with R. R package version 5.10.0.
 
     @Manual{,
       title = {{ROpenCVLite} - Helper package for installing OpenCV with R},
       author = {Simon Garnier and John Muschelli},
       year = {2026},
-      note = {R package version 4.130.0},
+      note = {R package version 5.10.0},
       url = {https://swarm-lab.github.io/ROpenCVLite/},
     }

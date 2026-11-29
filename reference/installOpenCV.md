@@ -11,9 +11,9 @@ installOpenCV(
   batch = FALSE,
   use_ccache = FALSE,
   optimize_for_host = FALSE,
-  modules = c("calib3d", "core", "dnn", "features2d", "flann", "gapi", "highgui",
-    "imgcodecs", "imgproc", "ml", "objdetect", "photo", "stitching", "video", "videoio",
-    "ximgproc", "wechat_qrcode")
+  modules = c("calib", "core", "dnn", "features", "flann", "gapi", "geometry", "highgui",
+    "imgcodecs", "imgproc", "ml", "objdetect", "photo", "stereo", "stitching", "video",
+    "videoio", "ximgproc", "wechat_qrcode", "xobjdetect")
 )
 ```
 
@@ -50,8 +50,14 @@ installOpenCV(
 - modules:
 
   A character vector of OpenCV modules to compile. Defaults to the full
-  set supported by `ROpenCVLite`. Specify a subset to reduce compilation
-  time when only specific functionality is needed.
+  set supported by `ROpenCVLite`: `"calib"`, `"core"`, `"dnn"`,
+  `"features"`, `"flann"`, `"gapi"`, `"geometry"`, `"highgui"`,
+  `"imgcodecs"`, `"imgproc"`, `"ml"`, `"objdetect"`, `"photo"`,
+  `"stereo"`, `"stitching"`, `"video"`, `"videoio"`, `"ximgproc"`,
+  `"wechat_qrcode"`, and `"xobjdetect"` (providing
+  `cv::CascadeClassifier`/ `cv::HOGDescriptor`, moved out of `objdetect`
+  in OpenCV 5). Specify a subset to reduce compilation time when only
+  specific functionality is needed.
 
 ## Value
 
