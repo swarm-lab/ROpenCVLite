@@ -10,7 +10,7 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/swarm-lab/ROpenCVLite/blob/master/inst/CITATION)
+[`inst/CITATION`](https://github.com/swarm-lab/ROpenCVLite/blob/v5.10.0/inst/CITATION)
 
 Simon Garnier and John Muschelli (2026). ROpenCVLite - Helper package
 for installing OpenCV with R. R package version 5.10.0.
