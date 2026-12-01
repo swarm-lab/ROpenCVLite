@@ -41,13 +41,13 @@ test_that("code compiled with opencvConfig() flags loads without LD_LIBRARY_PATH
     "dyn.load('%s'); cat(.Call('opencv_probe_version'))",
     so
   )
+  withr::local_envvar(LD_LIBRARY_PATH = NA)
   result <- suppressWarnings(
     system2(
       file.path(R.home("bin"), "Rscript"),
       c("-e", shQuote(code)),
       stdout = TRUE,
-      stderr = TRUE,
-      env = "LD_LIBRARY_PATH="
+      stderr = TRUE
     )
   )
   expect_null(attr(result, "status"), info = paste(result, collapse = "\n"))
