@@ -47,3 +47,33 @@ test_that("opencvConfig() errors on invalid output argument", {
   )
   expect_snapshot(opencvConfig(output = "invalid"), error = TRUE)
 })
+
+test_that("opencvConfig('libs') adds an rpath on Linux", {
+  skip_if_not(isOpenCVInstalled(), "OpenCV is not installed")
+  skip_on_os(c("windows", "mac"))
+  out <- capture.output(opencvConfig("libs"))
+  expect_match(
+    out,
+    paste0("-Wl,-rpath=", OpenCVPath()),
+    fixed = TRUE
+  )
+})
+
+test_that("opencvConfig('cflags') gives both include directories", {
+  skip_if_not(isOpenCVInstalled(), "OpenCV is not installed")
+  skip_on_os("windows")
+  out <- capture.output(opencvConfig("cflags"))
+  expect_match(
+    out,
+    paste0(
+      "-I",
+      OpenCVPath(),
+      "/include/",
+      .opencvN(),
+      " -I",
+      OpenCVPath(),
+      "/include"
+    ),
+    fixed = TRUE
+  )
+})

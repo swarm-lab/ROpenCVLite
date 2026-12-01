@@ -71,3 +71,23 @@ jobs:
           stopifnot(ROpenCVLite::isOpenCVInstalled())
           cat("OpenCV version:", ROpenCVLite::opencvVersion(), "\n")
           cat("OpenCV path:", ROpenCVLite::OpenCVPath(), "\n")
+
+      - name: Test compilation and linker flags
+        env:
+          NOT_CRAN: "true"
+        shell: Rscript {0}
+        run: |
+          res <- as.data.frame(testthat::test_dir(
+            "tests/testthat",
+            filter = "compile|utils",
+            package = "ROpenCVLite",
+            load_package = "installed"
+          ))
+          must_run <- c(
+            "compiled with opencvConfig",
+            if (Sys.info()[["sysname"]] == "Linux") "adds an rpath",
+            if (.Platform$OS.type != "windows") "gives both include directories"
+          )
+          for (p in must_run) {
+            stopifnot(any(grepl(p, res$test, fixed = TRUE) & !res$skipped))
+          }

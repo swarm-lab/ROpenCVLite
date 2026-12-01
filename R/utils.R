@@ -226,52 +226,23 @@ opencvConfig <- function(output = "libs", arch = NULL) {
       odir <- dir(execPrefix)
       lib <- odir[grepl("lib", odir)]
       libDir <- paste0(execPrefix, "/", lib)
-      pkgconfig_dirs <- libDir[dir.exists(paste0(libDir, "/pkgconfig"))]
-
-      pkg_config <- Sys.which("pkg-config")
-      used_pkgconfig <- FALSE
-
-      if (nchar(pkg_config) > 0 && length(pkgconfig_dirs) > 0) {
-        old_path <- Sys.getenv("PKG_CONFIG_PATH")
-        Sys.setenv(
-          PKG_CONFIG_PATH = paste(
-            c(paste0(pkgconfig_dirs, "/pkgconfig"), old_path),
-            collapse = ":"
-          )
-        )
-        result <- system2(
-          pkg_config,
-          c("--libs", .opencvN()),
-          stdout = TRUE,
-          stderr = FALSE
-        )
-        Sys.setenv(PKG_CONFIG_PATH = old_path)
-        status <- attr(result, "status")
-        if (is.null(status) || status == 0) {
-          cat(result)
-          used_pkgconfig <- TRUE
-        }
-      }
-
-      if (!used_pkgconfig) {
-        libs <- gsub("libopencv", "opencv", list.files(libDir, "lib*"))
-        libs <- gsub("\\.so", "", libs)
-        libs <- gsub("\\.dylib", "", libs)
-        libs <- libs[!grepl("\\.", libs)]
-        libs <- paste0("-l", libs)
-        if (Sys.info()[1] == "Darwin") {
-          cat(paste0("-L", libDir, " ", paste0(libs, collapse = " ")))
-        } else {
-          cat(paste0(
-            "-Wl,-rpath=",
-            libDir,
-            " ",
-            "-L",
-            libDir,
-            " ",
-            paste0(libs, collapse = " ")
-          ))
-        }
+      libs <- gsub("libopencv", "opencv", list.files(libDir, "lib*"))
+      libs <- gsub("\\.so", "", libs)
+      libs <- gsub("\\.dylib", "", libs)
+      libs <- libs[!grepl("\\.", libs)]
+      libs <- paste0("-l", libs)
+      if (Sys.info()[1] == "Darwin") {
+        cat(paste0("-L", libDir, " ", paste0(libs, collapse = " ")))
+      } else {
+        cat(paste0(
+          "-Wl,-rpath=",
+          libDir,
+          " ",
+          "-L",
+          libDir,
+          " ",
+          paste0(libs, collapse = " ")
+        ))
       }
     }
   } else if (output == "cflags") {
@@ -298,44 +269,9 @@ opencvConfig <- function(output = "libs", arch = NULL) {
         '"'
       ))
     } else {
-      pkg_config <- Sys.which("pkg-config")
-      pkgconfig_found <- FALSE
-
-      if (nchar(pkg_config) > 0) {
-        execPrefix <- prefix
-        odir <- dir(execPrefix)
-        lib <- odir[grepl("lib", odir)]
-        libDir <- paste0(execPrefix, "/", lib)
-        pkgconfig_dirs <- libDir[dir.exists(paste0(libDir, "/pkgconfig"))]
-
-        if (length(pkgconfig_dirs) > 0) {
-          old_path <- Sys.getenv("PKG_CONFIG_PATH")
-          Sys.setenv(
-            PKG_CONFIG_PATH = paste(
-              c(paste0(pkgconfig_dirs, "/pkgconfig"), old_path),
-              collapse = ":"
-            )
-          )
-          result <- system2(
-            pkg_config,
-            c("--cflags", .opencvN()),
-            stdout = TRUE,
-            stderr = FALSE
-          )
-          Sys.setenv(PKG_CONFIG_PATH = old_path)
-          status <- attr(result, "status")
-          if (is.null(status) || status == 0) {
-            cat(result)
-            pkgconfig_found <- TRUE
-          }
-        }
-      }
-
-      if (!pkgconfig_found) {
-        includedirOld <- paste0(prefix, "/include/", .opencvN())
-        includedirNew <- paste0(prefix, "/include")
-        cat(paste0("-I", includedirOld, " -I", includedirNew))
-      }
+      includedirOld <- paste0(prefix, "/include/", .opencvN())
+      includedirNew <- paste0(prefix, "/include")
+      cat(paste0("-I", includedirOld, " -I", includedirNew))
     }
   } else {
     stop("output should be either 'libs' or 'cflags'")
