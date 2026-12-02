@@ -12,7 +12,7 @@ Description: Installs 'OpenCV' for use by other packages. 'OpenCV' <https://open
     is a library of programming functions mainly aimed at real-time computer
     vision. This 'Lite' version installs the stable base version of 'OpenCV' and
     some of its experimental externally contributed modules. It does not provide
-    R bindings directly.
+    'R' bindings directly.
 License: GPL-3
 Imports:
     utils,
