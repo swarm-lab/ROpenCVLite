@@ -18,7 +18,10 @@ test_that("isCmakeInstalled() returns a logical scalar", {
 })
 
 test_that("isCmakeInstalled() emits a message when cmake is absent", {
-  skip_if(suppressMessages(isCmakeInstalled()), "cmake is installed on this system")
+  skip_if(
+    suppressMessages(isCmakeInstalled()),
+    "cmake is installed on this system"
+  )
   expect_snapshot(isCmakeInstalled())
 })
 
@@ -38,6 +41,39 @@ test_that("opencvConfig() errors when OpenCV is not installed", {
 })
 
 test_that("opencvConfig() errors on invalid output argument", {
-  skip_if(!isOpenCVInstalled(), "OpenCV not installed; cannot reach output validation")
+  skip_if(
+    !isOpenCVInstalled(),
+    "OpenCV not installed; cannot reach output validation"
+  )
   expect_snapshot(opencvConfig(output = "invalid"), error = TRUE)
+})
+
+test_that("opencvConfig('libs') adds an rpath on Linux", {
+  skip_if_not(isOpenCVInstalled(), "OpenCV is not installed")
+  skip_on_os(c("windows", "mac"))
+  out <- capture.output(opencvConfig("libs"))
+  expect_match(
+    out,
+    paste0("-Wl,-rpath=", OpenCVPath()),
+    fixed = TRUE
+  )
+})
+
+test_that("opencvConfig('cflags') gives both include directories", {
+  skip_if_not(isOpenCVInstalled(), "OpenCV is not installed")
+  skip_on_os("windows")
+  out <- capture.output(opencvConfig("cflags"))
+  expect_match(
+    out,
+    paste0(
+      "-I",
+      OpenCVPath(),
+      "/include/",
+      .opencvN(),
+      " -I",
+      OpenCVPath(),
+      "/include"
+    ),
+    fixed = TRUE
+  )
 })

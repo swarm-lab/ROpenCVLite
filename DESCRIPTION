@@ -1,8 +1,8 @@
 Package: ROpenCVLite
 Type: Package
 Title: Helper Package for Installing 'OpenCV'
-Version: 5.10.0
-Date: 2026-11-27
+Version: 5.10.1
+Date: 2026-12-01
 Authors@R: c(
     person("Simon", "Garnier", email = "garnier@njit.edu", role = c("aut", "cre", "cph"),
       comment = c(ORCID = "0000-0002-3886-3974")),
@@ -12,7 +12,7 @@ Description: Installs 'OpenCV' for use by other packages. 'OpenCV' <https://open
     is a library of programming functions mainly aimed at real-time computer
     vision. This 'Lite' version installs the stable base version of 'OpenCV' and
     some of its experimental externally contributed modules. It does not provide
-    R bindings directly.
+    'R' bindings directly.
 License: GPL-3
 Imports:
     utils,
@@ -27,7 +27,8 @@ Suggests:
     covr,
     knitr,
     rmarkdown,
-    testthat (>= 3.0.0)
+    testthat (>= 3.0.0),
+    withr
 Config/testthat/edition: 3
 VignetteBuilder: knitr
 URL: https://swarm-lab.github.io/ROpenCVLite/,
