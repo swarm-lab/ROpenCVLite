@@ -1,6 +1,20 @@
 # Changelog
 
+## ROpenCVLite 5.10.1
+
+### Minor improvements and fixes
+
+- [`opencvConfig()`](https://swarm-lab.github.io/ROpenCVLite/reference/opencvConfig.md)
+  no longer uses `pkg-config`. On systems other than Windows and macOS,
+  `opencvConfig("libs")` now always includes `-Wl,-rpath`. This fixes
+  the load failure that packages linked against OpenCV had on Linux with
+  ROpenCVLite 5.10.0.
+
+------------------------------------------------------------------------
+
 ## ROpenCVLite 5.10.0
+
+CRAN release: 2026-11-29
 
 ### New features
 

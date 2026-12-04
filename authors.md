@@ -10,15 +10,15 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/swarm-lab/ROpenCVLite/blob/v5.10.0/inst/CITATION)
+[`inst/CITATION`](https://github.com/swarm-lab/ROpenCVLite/blob/v5.10.1/inst/CITATION)
 
 Simon Garnier and John Muschelli (2026). ROpenCVLite - Helper package
-for installing OpenCV with R. R package version 5.10.0.
+for installing OpenCV with R. R package version 5.10.1.
 
     @Manual{,
       title = {{ROpenCVLite} - Helper package for installing OpenCV with R},
       author = {Simon Garnier and John Muschelli},
       year = {2026},
-      note = {R package version 5.10.0},
+      note = {R package version 5.10.1},
       url = {https://swarm-lab.github.io/ROpenCVLite/},
     }
