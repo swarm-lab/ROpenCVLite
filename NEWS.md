@@ -1,3 +1,5 @@
+# ROpenCVLite (development version)
+
 # ROpenCVLite 5.10.1
 
 ## Minor improvements and fixes

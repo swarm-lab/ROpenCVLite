@@ -1,7 +1,7 @@
 Package: ROpenCVLite
 Type: Package
 Title: Helper Package for Installing 'OpenCV'
-Version: 5.10.1
+Version: 5.10.1.9000
 Date: 2026-12-01
 Authors@R: c(
     person("Simon", "Garnier", email = "garnier@njit.edu", role = c("aut", "cre", "cph"),
